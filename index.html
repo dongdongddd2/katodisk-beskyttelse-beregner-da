@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Katodisk Beskyttelse &amp; Offeranoder Beregner — Havvind Monopile (DNV-RP-B401), Spunskajer (DS/EN 12496), Værfter &amp; Rørledninger | CathPro</title>
+  <meta name="description" content="Teknisk MTO-beregner for katodisk beskyttelse i Nordsøen (Esbjerg ρ = 27 Ω·cm), Kattegat/Storebælt (ρ = 35–55 Ω·cm) og Østersøen (Bornholm ρ = 75–95 Ω·cm): havvindmøllefundamenter (DNV-RP-B401), spunsvægge i havne (DS/EN 12496), værftsdokning (IMPA 67) og nedgravede rørledninger (DS/EN 12954).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/katodisk-beskyttelse-beregner-da/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Katodisk Beskyttelse & Offeranoder MTO Beregner (DNV-RP-B401 / DS/EN 12496 / DS/EN 12954)",
+    "inLanguage": "da",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 1.98rem); line-height: 1.26; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Rolle & Beskrivelse";
+      --label-3: "Mål";
+      --label-4: "Enhed Brutto (kg)";
+      --label-5: "Kapacitet (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-B401 · DS/EN 12496 · IMPA 67 · DS/EN 12954 · ASTM B843</span>
+          <span class="chip">Esbjerg Havvind · Kattegat &amp; Østersøen · Spunskajer &amp; Værfter</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro tekniske links">
+          <a href="https://dongdongddd2.github.io/">Alle CP-Beregnere</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminiumanoder</a>
+          <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Havvind Stand-Off</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnesiumanoder</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hej%20CathPro%2C%20vi%20anmoder%20om%20direkte%20st%C3%B8beritilbud%20p%C3%A5%20offeranoder">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Katodisk Beskyttelse &amp; Offeranoder MTO Beregner: Havvind Monopiles, Spunskajer, Værftsdokning &amp; Rørledninger</h1>
+      <p>To-kriterie dimensionering (Faradays ladningsbalance + H.B. Dwight spredningsmodstand på tværs af Nordsøen ved Esbjerg &rho; &approx; 27 &Omega;&middot;cm, Kattegat/Storebælt &rho; &approx; 42 &Omega;&middot;cm og brakvand ved Bornholm/Østersøen &rho; &approx; 85 &Omega;&middot;cm): havvindmøllefundamenter (DNV-RP-B401), spunsvægge i havne (DS/EN 12496), SOV/færgedokning (IMPA 67) og nedgravede rør (DS/EN 12954).</p>
+      <div class="scope-banner">
+        <strong>Omfang af DNV TAS0000505 &amp; Bruttovægt-Basis:</strong> DNV Typegodkendelsescertifikat <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verificer på DNV Approval Finder</a>) <strong>dækker udelukkende HYAL Al-Zn-In offeranode-legeringsmaterialet</strong> (<em>covers HYAL alloy material only</em>); endelig støbegeometri, stålindsats og montage vurderes separat. Alle MTO-vægte angiver <strong>Komplet Monteret Enheds-Bruttovægt (kg)</strong> i fumigeringsfrie krydsfinerkasser (&le; 1 500 kg brutto/kasse).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Typiske danske havvind- og havneprojekter">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="nordsovind" aria-pressed="true">
+          <strong>1. Nordsøen Havvind Monopile &amp; Transition Piece (Esbjerg)</strong>
+          <span>5 100 m² stål · Nordsøen &rho; = 27 &Omega;&middot;cm · 27 år · Tung Stand-Off CP-AS-291</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="bornholm" aria-pressed="false">
+          <strong>2. Bornholm / Østersøen Havnekaj &amp; Energiø (Brakvand)</strong>
+          <span>4 800 m² spunsvæg · Brakvand &rho; = 88 &Omega;&middot;cm · 30 år · Slank CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="kattegat_kaj" aria-pressed="false">
+          <strong>3. Aarhus / Odense / Frederikshavn Spunskaj (DS/EN 12496)</strong>
+          <span>6 400 m² spunsvæg · Kattegat &rho; = 40 &Omega;&middot;cm · 30 år · Stand-Off CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="sov_dok" aria-pressed="false">
+          <strong>4. SOV / Færge Dokning — Fayard / Orskov (IMPA 67)</strong>
+          <span>5 400 m² skrog &amp; ballast · 5 år dokinterval · Cadmiumfri AL16-003</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="daForm" class="card" onsubmit="return false;">
+        <h2>1. Konstruktionsdata &amp; Havvandsmiljø</h2>
+        <fieldset>
+          <legend>Stålareal, Coatingnedbrydning &amp; Resistivitet</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="daSku">CathPro Anodemodel</label>
+              <select id="daSku">
+                <option value="CP-AS-291" selected>CP-AS-291 — Havvind Monopile &amp; Jacket Stand-Off HYAL (318,0 kg brutto · 599,0 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Spunskaj &amp; Havnepæle Stand-Off HYAL (121,0 kg brutto · 228,0 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — Slank Brakvandsanode HYAL Østersøen (23,07 kg brutto · 41,2 kAh)</option>
+                <option value="AL16-003">AL16-003 — SOV / Færgeskrog &amp; Ballast HYAL IMPA 67 (17,8 kg brutto · 32,0 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — 32 lb Jordrør Højpotential-Mg M1C (33,6 kg brutto · 15,95 kAh)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — ICCP MMO-Titanrørsanode Ø25×1000 mm (2,2 kg brutto)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="daArea">Neddykket / Nedgravet Stålareal A (m²)</label>
+              <input id="daArea" type="number" min="10" max="200000" step="50" value="5100">
+            </div>
+            <div class="field">
+              <label for="daFc">Middel Coatingfaktor f_c (%)</label>
+              <input id="daFc" type="number" min="0.5" max="100" step="0.5" value="14">
+            </div>
+            <div class="field">
+              <label for="daJ">Strømtæthed Bart Stål (mA/m²)</label>
+              <input id="daJ" type="number" min="10" max="260" step="1" value="95">
+              <small>Nordsøen 95-110 · Kattegat/Østersøen 80-90 · Jord 15-25</small>
+            </div>
+            <div class="field">
+              <label for="daRho">Resistivitet &rho; (&Omega;&middot;cm)</label>
+              <input id="daRho" type="number" min="18" max="25000" step="0.5" value="27">
+              <small>Esbjerg ~27 · Aarhus ~40 · København/Øresund ~65 · Rønne ~88</small>
+            </div>
+            <div class="field">
+              <label for="daLife">Designlevetid (År)</label>
+              <input id="daLife" type="number" min="1" max="40" step="0.5" value="27">
+            </div>
+            <div class="field">
+              <label for="daPort">Leveringshavn (CIF / FOB)</label>
+              <select id="daPort">
+                <option value="CIF Esbjerg / Aarhus / Fredericia (Danmark)" selected>CIF Esbjerg / Aarhus / Fredericia</option>
+                <option value="CIF København / Odense / Frederikshavn / Rønne (Danmark)">CIF København / Odense / Frederikshavn / Rønne</option>
+                <option value="FOB Qingdao Havn, Kina">FOB Qingdao Havn, Kina</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="daResH">
+        <h2 id="daResH">2. Dimensioneringsresultater &amp; Bruttovægt MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Styrende Antal Anoder</div>
+            <div class="kpi-val" id="dak1V">—</div>
+            <div class="kpi-sub" id="dak1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Forsendelse Brutto</div>
+            <div class="kpi-val" id="dak2V">—</div>
+            <div class="kpi-sub" id="dak2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Middelstrøm &amp; Ladning</div>
+            <div class="kpi-val" id="dak3V">—</div>
+            <div class="kpi-sub" id="dak3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Dwight-Modstand &amp; Strøm</div>
+            <div class="kpi-val" id="dak4V">—</div>
+            <div class="kpi-sub" id="dak4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="daAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Anmod om Direkte Støberitilbud (1-Klik WhatsApp med Færdig MTO)</h3>
+          <p id="daCtaTxt"></p>
+          <div class="btn-row">
+            <a id="daWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hej" target="_blank" rel="noopener">WhatsApp Støberitilbud (+86 159 7878 1890)</a>
+            <a id="daSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html" target="_blank" rel="noopener">Officielt Datablad</a>
+            <button type="button" id="daCsvBtn" class="btn btn-outline">Hent MTO (.CSV)</button>
+            <a id="daMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Send E-mail</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="daCap" class="table-wrapper">
+          <table>
+            <caption id="daCap">4. CathPro Anoder til Havvind, Spunskajer, Værfter og Rørledninger (Enheds-Bruttovægt)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model SKU</th>
+                <th scope="col">Rolle &amp; Beskrivelse</th>
+                <th scope="col">Nominelle Mål</th>
+                <th scope="col">Enhed Brutto</th>
+                <th scope="col">Kapacitet</th>
+              </tr>
+            </thead>
+            <tbody id="daBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direkte Støberi for HYAL Aluminium-, Magnesium- &amp; Zinkanoder · Supplier af MMO ICCP-Anoder</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminiumanoder</a> ·
+        <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Havvind Stand-Off</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnesiumanoder</a> ·
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">MMO Titananoder</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-291", "cat": "OFFSHORE", "name": "Tung Havvind Monopile, Transition Piece & Jacket Stand-Off HYAL Aluminium-Offeranode — Nordsøen & Kattegat (DNV-RP-B401)", "role": "Manufacturer (Direkte Støberi)", "dims": "2500 × (225+265) × 235 mm", "gross_kg": 318.0, "kah": 599.0, "L_m": 2.5, "r_m": 0.14, "dv": 0.25, "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Stand-Off HYAL Aluminium-Offeranode til Spunsvægge & Havnekajer (Esbjerg, Aarhus, Odense, Rønne — DS/EN 12496)", "role": "Manufacturer (Direkte Støberi)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AF-21", "cat": "PORT", "name": "Slank Flush-Mount HYAL Aluminiumanode til Lavsaltholdigt Øresund/Østersøvand med Lavt Dwight-Modstand (DS/EN 12496)", "role": "Manufacturer (Direkte Støberi)", "dims": "1000 × 120 × 65 mm", "gross_kg": 23.07, "kah": 41.2, "L_m": 1.0, "r_m": 0.056, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "AL16-003", "cat": "SHIP", "name": "Cadmiumfri Skrog- og Ballasttankanode HYAL til CTV/SOV Vindmøllefartøjer & Dokning (Fayard / Frederikshavn — IMPA 67)", "role": "Manufacturer (Direkte Støberi)", "dims": "800 × 140 × 65 mm (svejsejern)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "PKG-HP-32D5", "cat": "SOIL", "name": "32 lb Forpakket Højpotential-Magnesiumanode M1C (-1,75 V CSE) til Nedgravede Gas- & Fjernvarmerør (ASTM B843 / DS/EN 12954)", "role": "Manufacturer (Direkte Støberi)", "dims": "130 × 135 × 535 mm (med backfill-pose)", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}, {"sku": "MMO-TUB-25x1000", "cat": "ICCP", "name": "MMO-Belagt Titanrørsanode Ø25 × 1000 mm til ICCP Dybjordelektroder & Havneanlæg (DS/EN ISO 15589-1)", "role": "Supplier (Dokumenteret Projektpakke)", "dims": "Ø25 × 1000 mm + kabeltilslutning", "gross_kg": 2.2, "kah": 2190.0, "L_m": 1.0, "r_m": 0.0125, "dv": 4.0, "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}];
+    const PRESETS = {
+      nordsovind:   { sku: "CP-AS-291", area: 5100, fc: 14, j: 95, rho: 27,  life: 27 },
+      bornholm:     { sku: "CP-AF-21",  area: 4800, fc: 18, j: 80, rho: 88,  life: 30 },
+      kattegat_kaj: { sku: "CP-AS-114", area: 6400, fc: 18, j: 88, rho: 40,  life: 30 },
+      sov_dok:      { sku: "AL16-003",  area: 5400, fc: 20, j: 90, rho: 32,  life: 5 }
+    };
+    let lastDa = null;
+
+    function recalcDa() {
+      const sku = document.getElementById("daSku").value;
+      const A = Math.max(10, Number(document.getElementById("daArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("daFc").value) || 14) / 100));
+      const j = Math.max(5, Number(document.getElementById("daJ").value) || 90);
+      const rho = Math.max(18, Number(document.getElementById("daRho").value) || 27);
+      const yr = Math.max(0.5, Number(document.getElementById("daLife").value) || 27);
+      const port = document.getElementById("daPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = m.cat === "ICCP" ? 1.0 : (m.cat === "OFFSHORE" ? 0.90 : 0.85);
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.cat === "ICCP" ? 8.0 : (m.dv / Math.max(0.015, rDw));
+      const nDw = Math.ceil((iMean * 1.30) / Math.max(0.005, iUnit));
+      let nGov = Math.max(2, nMass, nDw);
+      if (m.cat === "SHIP" && nGov % 2 !== 0) nGov += 1;
+
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("dak1V").textContent = `${nGov.toLocaleString("da-DK")} stk.`;
+      document.getElementById("dak1S").textContent = nDw > nMass ? `Styret af Dwight-strøm (${nDw} > ${nMass})` : `Styret af Faraday-ladning (${nMass} >= ${nDw})`;
+      document.getElementById("dak2V").textContent = `${totGross.toLocaleString("da-DK", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("dak2S").textContent = `Enhed: ${m.gross_kg} kg brutto · ${crates} kasser (<=1 500 kg)`;
+      document.getElementById("dak3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("dak3S").textContent = `${qKah.toFixed(1)} kAh over ${yr} år`;
+      document.getElementById("dak4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("dak4S").textContent = `${iUnit.toFixed(2)} A / anode`;
+
+      document.getElementById("daAudit").innerHTML =
+        `<strong>Teknisk Verifikation (DNV-RP-B401 / DS/EN 12496):</strong> Valgt model <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Enheds-bruttovægt: <strong>${m.gross_kg} kg</strong>, total forsendelse bruttovægt: <strong>${totGross.toFixed(1)} kg</strong> i ${crates} fumigeringsfrie krydsfinerkasser.`;
+
+      document.getElementById("daBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hej CathPro, vi anmoder om direkte støberitilbud på følgende MTO til katodisk beskyttelse (${A} m2 stål, ρ=${rho} Ohm-cm, ${yr} år): ${m.sku} (${m.name}) x ${nGov} stk. (Total bruttovægt: ${totGross.toFixed(1)} kg i ${crates} fumigeringsfrie krydsfinerkasser <= 1 500 kg). Levering: ${port}.`;
+      document.getElementById("daCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("daWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("daSpecBtn").href = m.url;
+      document.getElementById("daMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Forespørgsel på Offeranoder Katodisk Beskyttelse - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastDa = { m, nGov, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("daSku").value = p.sku;
+        document.getElementById("daArea").value = p.area;
+        document.getElementById("daFc").value = p.fc;
+        document.getElementById("daJ").value = p.j;
+        document.getElementById("daRho").value = p.rho;
+        document.getElementById("daLife").value = p.life;
+        recalcDa();
+      });
+    });
+
+    document.getElementById("daForm").addEventListener("input", recalcDa);
+    document.getElementById("daForm").addEventListener("change", recalcDa);
+    document.getElementById("daCsvBtn").addEventListener("click", () => {
+      if (!lastDa) return;
+      const csv = [
+        "SKU,Beskrivelse,Antal_stk,Enhed_Brutto_kg,Total_Brutto_kg,Kasser,Levering",
+        `${lastDa.m.sku},"${lastDa.m.name}",${lastDa.nGov},${lastDa.m.gross_kg},${lastDa.totGross.toFixed(1)},${lastDa.crates},"${lastDa.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Katodisk_Beskyttelse_MTO_${lastDa.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcDa();
+  </script>
+</body>
+</html>
